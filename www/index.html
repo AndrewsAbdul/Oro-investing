@@ -190,8 +190,8 @@ svg.ch{width:100%;height:auto;display:block}
 .ivr{display:flex;justify-content:space-between;align-items:flex-start;gap:6px;padding:6px 2px;border-bottom:1px solid var(--line,rgba(255,255,255,.06))}.ivr:last-child{border-bottom:0}
 .ivr .n{font-size:13px;font-weight:700;line-height:1.15}.ivr .s{font-size:10px;color:var(--tx2);margin-top:2px;white-space:nowrap;line-height:1.25}
 .ivr .s svg{width:10px;height:10px;vertical-align:-1px;margin-right:2px}.ivr .s .cko{color:#3ecf8e}.ivr .s .ckx{color:#f06b6b}
-.ivr .rt{text-align:right;white-space:nowrap}.ivr .pm{font-size:17px;font-weight:800;color:var(--gold2);line-height:1.15;animation:ivPul 1.8s ease-in-out infinite}
-.ivr .pm .ar{font-style:normal;font-size:10px;margin-right:3px;vertical-align:2px;display:inline-block}.ivr .pm small{font-size:.68em;font-weight:600;opacity:.8;margin-right:1px}.ivr .ch{font-size:12px;font-weight:600;margin-top:2px}.ivr .gn{font-size:11.5px;color:var(--tx2);margin-top:1px}.ivr .gn b{color:var(--ok);font-weight:700}
+.ivr .rt{text-align:right;white-space:nowrap}.ivr .pm{font-size:17px;font-weight:800;color:#f2c14e;line-height:1.15;animation:ivPul 1.8s ease-in-out infinite}
+.ivr .pmw{line-height:1.15}.ivr .pmw .ar{font-style:normal;font-size:10px;margin-right:3px;vertical-align:3px;display:inline-block}.ivr .pm{display:inline-block}.ivr .pm small{font-size:.68em;font-weight:600;opacity:.8;margin-right:1px}.ivr .ch{font-size:12px;font-weight:600;margin-top:2px}.ivr .gn{font-size:11.5px;color:var(--tx2);margin-top:1px}.ivr .gn b{color:#26c6b0;font-weight:700}.ivr .ch.pos,.ivr .ar.pos{color:#3ecf8e!important}.ivr .ch.neg,.ivr .ar.neg{color:#f06b6b!important}body.light .ivr .pm{color:#a87b06}body.light .ivr .gn b{color:#0f9384}body.light .ivr .ch.pos,body.light .ivr .ar.pos{color:#13a05f!important}body.light .ivr .ch.neg,body.light .ivr .ar.neg{color:#d43c3c!important}
 @keyframes ivPul{0%,100%{opacity:1}50%{opacity:.3}}
 .cmp td{padding:9px 2px;font-size:13px}.cmp small.cur{font-size:.72em;font-weight:600;opacity:.75;margin-right:1px}.cmp td.r{white-space:nowrap}.cmp th{padding:7px 3px;font-size:10px}.cmp td.big{font-size:13.3px;font-weight:800}.cmp .sub{display:block;font-size:10.5px;color:var(--tx2);font-weight:500}
 .mkst{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}.mkst .kpi{padding:8px 9px}.mkst .kpi b{font-size:14.5px}.mkst .kpi i{font-size:10.5px}
@@ -765,7 +765,7 @@ body[data-th="terminal"] .tag{border-color:#333b4c}
     <div id="mkCompM" class="ivl"></div>
     <h3 style="font-size:13.5px;margin:16px 0 4px">💍 Prendas · por gramo</h3>
     <div id="mkCompP" class="ivl"></div>
-    <div class="hint" style="margin-top:6px"><b>Merc.</b> = oro fino al precio internacional · <b>May.</b> = lo que te paga el mayorista · <b style="color:var(--gold2)">dorado</b> = lo máximo que pagas · debajo, el cambio de hoy y tu ganancia por gramo. Sin gastos de ensayo ni transporte.</div>
+    <div class="hint" style="margin-top:6px"><b>Merc.</b> = oro fino al precio internacional · <b>May.</b> = lo que te paga el mayorista · <b style="color:#f2c14e">dorado</b> = lo máximo que pagas · <b style="color:#3ecf8e">▲</b>/<b style="color:#f06b6b">▼</b> cambio de hoy · <b style="color:#26c6b0">turquesa</b> = tu ganancia por gramo. Sin gastos de ensayo ni transporte. <span style="opacity:.6">· v1.0.4</span></div>
   </div>
 
   <div class="card">
@@ -2053,13 +2053,13 @@ function renderCompra(g24){
   const pct=S.set.pct, mp=S.set.marP, mm=S.set.marM, mer=S.set.merM;
   if(document.activeElement && !['cvPctM','cvMarP','cvMarM'].includes(document.activeElement.id)){ $('cvPctM').value=pct; $('cvMarP').value=mp; $('cvMarM').value=mm; }
   $('mkMerTxt').textContent=mer+'%';
-  const v=lastVal('au'), pc=prevClose('au'), r=pc?v/pc:1, abierto=mercadoAbierto()!==false && estadoInfo().c==='g';
+  const dl=Date.now()%1800, v=lastVal('au'), pc=prevClose('au'), r=pc?v/pc:1, abierto=mercadoAbierto()!==false && estadoInfo().c==='g';
   const t=S.set.ts?hora(S.set.ts):fFecha(S.set.fecha);
   const clk=`<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" width="10" height="10" class="${abierto?'cko':'ckx'}"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>`;
   const N=x=>'<small>RD$</small>'+Math.round(x).toLocaleString('es-DO'), K=x=>'RD$'+Math.round(x).toLocaleString('es-DO');
   const fila=(lbl,pur,mar,merma)=>{ const fino=(1-merma/100)*pur/100, mer0=g24*fino, may=mer0*pct/100, max=may*(1-mar/100), gan=may-max, d=max-max/r, dp=(r-1)*100, neg=d<0;
     return `<div class="ivr"><div><div class="n">${lbl}</div><div class="s">${clk}${t} | ${pur}%</div><div class="s">Merc. ${K(mer0)} · May. ${K(may)}</div></div>
-      <div class="rt"><div class="pm" style="animation-delay:-${Date.now()%1800}ms"><i class="ar ${neg?'neg':'pos'}">${neg?'▼':'▲'}</i>${N(max)}</div><div class="ch ${neg?'neg':'pos'}">${neg?'−':'+'}${Math.abs(Math.round(d)).toLocaleString('es-DO')} (${neg?'−':'+'}${Math.abs(dp).toFixed(2)}%)</div><div class="gn">Ganas <b>${K(gan)}</b></div></div></div>`; };
+      <div class="rt"><div class="pmw"><i class="ar ${neg?'neg':'pos'}">${neg?'▼':'▲'}</i><span class="pm" style="animation-delay:-${dl}ms">${N(max)}</span></div><div class="ch ${neg?'neg':'pos'}">${neg?'−':'+'}${Math.abs(Math.round(d)).toLocaleString('es-DO')} (${neg?'−':'+'}${Math.abs(dp).toFixed(2)}%)</div><div class="gn">Ganas <b>${K(gan)}</b></div></div></div>`; };
   const head=(l)=>`<div class="cph"><span>${l}</span><span>Pagas máx. · hoy · ganas</span></div>`;
   $('mkCompM').innerHTML = head('Pureza') + [['Baja',75],['Típica',85],['Buena',90],['Muy fina',95]].map(([l,p])=>fila(l,p,mm,mer)).join('');
   $('mkCompP').innerHTML = head('Ley') + KARATS.map(o=>fila(o.k,o.p,mp,S.set.merP)).join('');
@@ -2637,7 +2637,7 @@ async function guardarNativo(nombre, blob, titulo){
 }
 
 /* ================== APP INSTALABLE (PWA) ================== */
-const OR_VERSION='1.0.0';
+const OR_VERSION='1.0.4';
 if('serviceWorker' in navigator && (location.protocol==='https:'||location.hostname==='localhost') && !esNativo()){
   window.addEventListener('load',()=>navigator.serviceWorker.register('sw.js').then(reg=>{
     reg.addEventListener('updatefound',()=>{ const w=reg.installing; w&&w.addEventListener('statechange',()=>{ if(w.state==='installed'&&navigator.serviceWorker.controller) toast('Nueva versión lista · cierra y abre la app'); }); });
