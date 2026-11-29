@@ -1,0 +1,12 @@
+{
+  "appId": "do.andrews.oro",
+  "appName": "Oro",
+  "webDir": "www",
+  "android": {
+    "backgroundColor": "#161b26",
+    "allowMixedContent": false
+  },
+  "server": {
+    "androidScheme": "https"
+  }
+}
