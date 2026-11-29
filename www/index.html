@@ -186,6 +186,13 @@ svg.ch{width:100%;height:auto;display:block}
 @keyframes pl{50%{opacity:.7}}
 #calcAviso .estado{margin-top:14px}
 .spin{display:inline-block;animation:rt 1s linear infinite}@keyframes rt{to{transform:rotate(360deg)}}
+.ivl{margin:0 -2px}.cph{display:flex;justify-content:space-between;font-size:9.5px;color:var(--tx2);padding:0 2px 4px;border-bottom:1px solid var(--line,rgba(255,255,255,.08));letter-spacing:.2px}
+.ivr{display:flex;justify-content:space-between;align-items:flex-start;gap:6px;padding:6px 2px;border-bottom:1px solid var(--line,rgba(255,255,255,.06))}.ivr:last-child{border-bottom:0}
+.ivr .n{font-size:13px;font-weight:700;line-height:1.15}.ivr .s{font-size:10px;color:var(--tx2);margin-top:2px;white-space:nowrap;line-height:1.25}
+.ivr .s svg{width:10px;height:10px;vertical-align:-1px;margin-right:2px}.ivr .s .ok{color:#3ecf8e}.ivr .s .ko{color:#f06b6b}
+.ivr .rt{text-align:right;white-space:nowrap}.ivr .pm{font-size:14.5px;font-weight:800;color:var(--gold2);line-height:1.15;animation:ivPul 1.8s ease-in-out infinite}
+.ivr .pm .ar{font-style:normal;font-size:8.5px;margin-right:3px;vertical-align:2px;display:inline-block}.ivr .pm small{font-size:.68em;font-weight:600;opacity:.8;margin-right:1px}.ivr .ch{font-size:10.5px;font-weight:600;margin-top:2px}.ivr .gn{font-size:10px;color:var(--tx2);margin-top:1px}.ivr .gn b{color:var(--ok);font-weight:700}
+@keyframes ivPul{0%,100%{opacity:1}50%{opacity:.5}}@media (prefers-reduced-motion:reduce){.ivr .pm{animation:none}}
 .cmp td{padding:9px 2px;font-size:13px}.cmp small.cur{font-size:.72em;font-weight:600;opacity:.75;margin-right:1px}.cmp td.r{white-space:nowrap}.cmp th{padding:7px 3px;font-size:10px}.cmp td.big{font-size:13.3px;font-weight:800}.cmp .sub{display:block;font-size:10.5px;color:var(--tx2);font-weight:500}
 .mkst{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}.mkst .kpi{padding:8px 9px}.mkst .kpi b{font-size:14.5px}.mkst .kpi i{font-size:10.5px}
 .live{display:inline-flex;align-items:center;gap:6px;font-size:11px;font-weight:900;letter-spacing:.8px;color:var(--bad);background:rgba(255,92,92,.12);border:1px solid rgba(255,92,92,.35);padding:4px 8px;border-radius:8px}
@@ -755,10 +762,10 @@ body[data-th="terminal"] .tag{border-color:#333b4c}
       <label><span>Margen prendas</span><div class="pin"><input id="cvMarP" type="number" inputmode="decimal"><i>%</i></div></label>
     </div>
     <h3 style="font-size:13.5px;margin:16px 0 4px">⛏️ Oro de mina · por gramo bruto (merma <span id="mkMerTxt"></span>)</h3>
-    <div class="tblw"><table id="mkCompM"></table></div>
+    <div id="mkCompM" class="ivl"></div>
     <h3 style="font-size:13.5px;margin:16px 0 4px">💍 Prendas · por gramo</h3>
-    <div class="tblw"><table id="mkCompP"></table></div>
-    <div class="hint" style="margin-top:6px"><b>Mercado</b> = valor del oro fino al precio internacional de hoy · <b>Mayorista</b> = lo que te paga · <b>Pagas máx.</b> = tu tope de compra · <b>Ganas</b> = tu ganancia por gramo. No incluye gastos (ensayo, transporte); para un lote concreto usa la pestaña Calcular.</div>
+    <div id="mkCompP" class="ivl"></div>
+    <div class="hint" style="margin-top:6px"><b>Merc.</b> = oro fino al precio internacional · <b>May.</b> = lo que te paga el mayorista · <b style="color:var(--gold2)">dorado</b> = lo máximo que pagas · debajo, el cambio de hoy y tu ganancia por gramo. Sin gastos de ensayo ni transporte.</div>
   </div>
 
   <div class="card">
@@ -2046,13 +2053,16 @@ function renderCompra(g24){
   const pct=S.set.pct, mp=S.set.marP, mm=S.set.marM, mer=S.set.merM;
   if(document.activeElement && !['cvPctM','cvMarP','cvMarM'].includes(document.activeElement.id)){ $('cvPctM').value=pct; $('cvMarP').value=mp; $('cvMarM').value=mm; }
   $('mkMerTxt').textContent=mer+'%';
-  const fila=(lbl,pur,mar,merma)=>{ const fino=(1-merma/100)*pur/100, may=g24*fino*pct/100, max=may*(1-mar/100), gan=may-max;
-    const mer0=g24*fino, N=v=>'<small class="cur">RD$</small>'+Math.round(v).toLocaleString('es-DO'), U=v=>'US$'+(v/tasa()).toFixed(2);
-    return `<tr><td><b>${lbl}</b><span class="sub">${pur}%</span></td><td class="r">${N(mer0)}<span class="sub">${U(mer0)}</span></td><td class="r" style="color:var(--blue);font-weight:700">${N(may)}<span class="sub">${U(may)}</span></td><td class="r gold big">${N(max)}<span class="sub">${U(max)}</span></td><td class="r pos" style="font-weight:700">${N(gan)}</td></tr>`; };
-  const head=`<tr><th>Ley</th><th class="r">Mercado</th><th class="r">Mayorista</th><th class="r">Pagas máx.</th><th class="r">Ganas</th></tr>`;
-  $('mkCompP').className='cmp'; $('mkCompM').className='cmp';
-  $('mkCompP').innerHTML = head + KARATS.map(o=>fila(o.k,o.p,mp,S.set.merP)).join('');
-  $('mkCompM').innerHTML = head.replace('Ley','Pureza') + [[ 'Baja',75],['Típica',85],['Buena',90],['Muy fina',95]].map(([l,p])=>fila(l,p,mm,mer)).join('');
+  const v=lastVal('au'), pc=prevClose('au'), r=pc?v/pc:1, abierto=mercadoAbierto()!==false && estadoInfo().c==='g';
+  const t=S.set.ts?hora(S.set.ts):fFecha(S.set.fecha);
+  const clk=`<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" class="${abierto?'ok':'ko'}"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>`;
+  const N=x=>'<small>RD$</small>'+Math.round(x).toLocaleString('es-DO'), K=x=>'RD$'+Math.round(x).toLocaleString('es-DO');
+  const fila=(lbl,pur,mar,merma)=>{ const fino=(1-merma/100)*pur/100, mer0=g24*fino, may=mer0*pct/100, max=may*(1-mar/100), gan=may-max, d=max-max/r, dp=(r-1)*100, neg=d<0;
+    return `<div class="ivr"><div><div class="n">${lbl}</div><div class="s">${clk}${t} | ${pur}%</div><div class="s">Merc. ${K(mer0)} · May. ${K(may)}</div></div>
+      <div class="rt"><div class="pm"><i class="ar ${neg?'neg':'pos'}">${neg?'▼':'▲'}</i>${N(max)}</div><div class="ch ${neg?'neg':'pos'}">${neg?'−':'+'}${Math.abs(Math.round(d)).toLocaleString('es-DO')} (${neg?'−':'+'}${Math.abs(dp).toFixed(2)}%)</div><div class="gn">Ganas <b>${K(gan)}</b></div></div></div>`; };
+  const head=(l)=>`<div class="cph"><span>${l}</span><span>Pagas máx. · hoy · ganas</span></div>`;
+  $('mkCompM').innerHTML = head('Pureza') + [['Baja',75],['Típica',85],['Buena',90],['Muy fina',95]].map(([l,p])=>fila(l,p,mm,mer)).join('');
+  $('mkCompP').innerHTML = head('Ley') + KARATS.map(o=>fila(o.k,o.p,mp,S.set.merP)).join('');
 }
 [['cvPctM','pct'],['cvMarP','marP'],['cvMarM','marM']].forEach(([id,k])=>$(id).addEventListener('input',()=>{ const v=n($(id).value); if(v<=0||v>100) return; S.set[k]=v; save(); renderCompra(lastVal('au')/OZ*tasa()); cargarDefaults(); }));
 function renderMkChart(){
