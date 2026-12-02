@@ -197,6 +197,13 @@ svg.ch{width:100%;height:auto;display:block}
 .ivr .hs{display:none;flex-basis:100%;margin-top:7px;background:rgba(255,255,255,.04);border-radius:8px;padding:5px 9px;font-size:11px}.ivr.open .hs{display:block}
 .ivr .hs div{display:flex;justify-content:space-between;align-items:center;padding:2px 0;color:var(--tx2)}.ivr .hs b{font-weight:700;color:var(--tx);margin-left:auto}.ivr .hs i{font-style:normal;font-size:9px;width:14px;text-align:right}.ivr .hs .pos{color:#3ecf8e}.ivr .hs .neg{color:#f06b6b}
 body.light .ivr .hs{background:rgba(0,0,0,.04)}body.light .ivr .pv svg{color:#2f6fd0}
+.tn-seg{display:flex;gap:6px;margin:4px 0 10px}.tn-seg button{flex:1;padding:7px 0;border-radius:9px;border:1px solid var(--line,rgba(255,255,255,.1));background:transparent;color:var(--tx2);font:600 12.5px inherit;font-family:inherit;cursor:pointer}.tn-seg button.on{color:var(--tx);border-color:var(--gold2);background:rgba(242,193,78,.08)}
+.tn-r{display:flex;align-items:center;gap:12px;padding:8px 0;border-bottom:1px solid var(--line,rgba(255,255,255,.07))}.tn-r:last-child{border:0}
+.tn-b{flex:1;height:38px;border-radius:8px;position:relative;overflow:hidden;background:linear-gradient(180deg,var(--hi) 0%,var(--b) 38%,var(--b) 62%,var(--sh) 100%);box-shadow:inset 0 1px 0 rgba(255,255,255,.55),inset 0 -2px 3px rgba(0,0,0,.25),0 3px 8px rgba(0,0,0,.35)}
+.tn-b:before{content:"";position:absolute;inset:0;opacity:.22;background:repeating-linear-gradient(100deg,rgba(255,255,255,.35) 0 1px,transparent 1px 3px,rgba(0,0,0,.18) 3px 4px,transparent 4px 7px)}
+.tn-b:after{content:"";position:absolute;left:-30%;top:0;width:45%;height:100%;background:linear-gradient(100deg,transparent,rgba(255,255,255,.28),transparent);transform:skewX(-18deg)}
+.tn-k{width:92px}.tn-k b{font-size:18px;font-weight:800;display:block;line-height:1}.tn-k span{font-size:10.5px;color:var(--tx2)}.tn-k i{font-style:normal;font-size:10px;display:block;margin-top:2px;opacity:.85}
+.tn-nt{font-size:11px;color:var(--tx2);line-height:1.45;margin-top:8px}
 @keyframes ivPul{0%,100%{opacity:1}50%{opacity:.3}}
 .cmp td{padding:9px 2px;font-size:13px}.cmp small.cur{font-size:.72em;font-weight:600;opacity:.75;margin-right:1px}.cmp td.r{white-space:nowrap}.cmp th{padding:7px 3px;font-size:10px}.cmp td.big{font-size:13.3px;font-weight:800}.cmp .sub{display:block;font-size:10.5px;color:var(--tx2);font-weight:500}
 .mkst{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}.mkst .kpi{padding:8px 9px}.mkst .kpi b{font-size:14.5px}.mkst .kpi i{font-size:10.5px}
@@ -1019,12 +1026,14 @@ body[data-th="terminal"] .tag{border-color:#333b4c}
     <button data-g="err">⚠️ Errores típicos</button>
     <button data-g="leg">⚖️ Legal RD</button>
     <button data-g="for">🧮 Fórmulas</button>
+    <button data-g="ton">🎨 Tonos</button>
   </div>
   <div id="g-rec" class="gg"></div>
   <div id="g-ter" class="gg" style="display:none"></div>
   <div id="g-err" class="gg" style="display:none"></div>
   <div id="g-leg" class="gg" style="display:none"></div>
   <div id="g-for" class="gg" style="display:none"></div>
+  <div id="g-ton" class="gg" style="display:none"></div>
 </section>
 
 <div class="foot">Oro · datos guardados solo en este dispositivo · haz respaldos</div>
@@ -1775,6 +1784,18 @@ $('g-leg').innerHTML = `<div class="card"><h2>⚖️ Aspectos legales en RD</h2>
   <p>Pide al vendedor información de procedencia (concesión, permiso o zona de extracción) y anótala en las notas del movimiento.</p>`)+
  det('Buenas prácticas de cumplimiento',`<p>• Copia de cédula en cada compra.<br>• Evita operaciones grandes en efectivo; prefiere transferencias (dejan rastro).<br>• Desconfía de vendedores que no quieren identificarse, que fraccionan ventas o que traen volúmenes que no cuadran con su actividad.<br>• Conserva registros varios años.</p>`)+`</div>`;
 
+
+const TONOS={
+ am:{t:'Oro amarillo',nt:'El tono más común en RD. Mientras más baja el quilate, más pálido: el 10K y el 8K pueden parecer latón.',k:[["24K","99.9%","Naranja intenso","#F3BF4F","#D0921A","#8F5A08"],["22K","91.6%","Amarillo profundo","#F7D774","#DDAE33","#A57B14"],["18K","75%","Amarillo brillante","#F6DD86","#DDB646","#A9841E"],["14K","58.5%","Amarillo suave","#F2DE9C","#D6BA62","#A38B3A"],["12K","50%","Amarillo pálido","#EFDFAE","#D1BD7C","#9F8E55"],["10K","41.7%","Pálido verdoso","#ECDFB8","#CDBF8C","#9A8F63"],["8K","33.3%","Latón claro","#E8DEBF","#C8BE98","#958D6E"]]},
+ ro:{t:'Oro rosado',nt:'El rosado sale del cobre. Paradoja: el de MENOS quilates se ve MÁS rojo, porque lleva más cobre. No confundir con cobre o bronce dorado.',k:[["18K","75%","Rosa durazno","#F6CDB0","#E2A47F","#A8704F"],["14K","58.5%","Rosa cobrizo","#F2BFA3","#D98F6E","#9E5E42"],["10K","41.7%","Rojizo intenso","#EDB29A","#CF7D60","#94503A"]]},
+ bl:{t:'Oro blanco',nt:'Casi siempre viene bañado en rodio (blanco brillante). Si el baño se gasta, asoma un tono amarillento: es normal, no es falso. El color aquí no ayuda a saber el quilate: usa ácido o XRF.',k:[["18K","75%","Blanco cálido","#F4F3EF","#D9D7D0","#9E9C95"],["14K","58.5%","Gris amarillento","#F0EEE6","#D3CFC2","#98948A"],["10K","41.7%","Gris pálido","#ECE9DF","#CCC7B8","#938E80"],["Rodio","baño","Blanco espejo","#FFFFFF","#E6E8EB","#A9ADB3"]]}
+};
+function renderTonos(c){ c=c||'am'; const T=TONOS[c];
+ $('g-ton').innerHTML=`<div class="card"><h2>🎨 Tonos del oro</h2><div class="tn-seg">${[['am','Amarillo'],['ro','Rosado'],['bl','Blanco']].map(([k,l])=>`<button class="${k===c?'on':''}" onclick="renderTonos('${k}')">${l}</button>`).join('')}</div>
+ ${T.k.map(k=>`<div class="tn-r"><div class="tn-b" style="--hi:${k[3]};--b:${k[4]};--sh:${k[5]}"></div><div class="tn-k"><b>${k[0]}</b><span>${k[1]}${k[1]==='baño'?'':' oro'}</span><i>${k[2]}</i></div></div>`).join('')}
+ <div class="tn-nt">${T.nt}</div>
+ <div class="tn-nt"><b style="color:var(--gold2)">Ojo:</b> el color orienta, pero no prueba la pureza. Mira con luz de día o blanca (el bombillo amarillo todo lo dora) y confirma siempre con ácido o XRF.</div></div>`; }
+renderTonos();
 $('g-for').innerHTML = `<div class="card"><h2>🧮 Fórmulas que usa la app</h2>
 <div class="formula">Precio g 24K (US$) = Spot ÷ 31.1035
 Precio g 24K (RD$) = Precio g US$ × Tasa
