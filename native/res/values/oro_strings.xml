@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="oro_app">Oro</string>
+    <string name="oro_w_mina" formatted="false">Mina 95% · pagas</string>
+    <string name="oro_w_14k">14K · pagas</string>
+    <string name="oro_w_desc">Precio del oro y lo máximo que pagas por gramo</string>
+    <string name="oro_w_mini_desc">Precio del oro en una línea</string>
+    <string name="oro_w_nombre">Oro · precio y pagas</string>
+    <string name="oro_w_mini_nombre">Oro · precio</string>
+</resources>
