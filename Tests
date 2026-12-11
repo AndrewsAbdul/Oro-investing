@@ -1,4 +1,3 @@
-
 // Revisión automática de la app Oro: errores de JavaScript, desbordes de pantalla y textos diminutos.
 // Uso: node tests/qa.mjs   (necesita: npm i --no-save playwright && npx playwright install chromium)
 import { chromium } from 'playwright';
